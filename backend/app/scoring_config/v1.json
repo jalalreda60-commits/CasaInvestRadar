@@ -1,0 +1,53 @@
+{
+  "version": "cir-regles-1.0.0",
+  "statut": "Règles de recherche MVP configurables — pas un prédicteur validé de rendement",
+  "short_weights": {"catalyst": 30, "momentum": 25, "liquidity": 20, "ratio": 25},
+  "long_weights": {"growth": 25, "resilience": 25, "valuation": 30, "ratio": 20},
+  "momentum_bands": [[5, 100], [2, 75], [0, 50], [-2, 25]],
+  "momentum_floor": 0,
+  "liquidity_bands": [[100, 100], [50, 75], [20, 50]],
+  "liquidity_floor": 25,
+  "ratio_bands": [[3, 100], [2, 75], [1.5, 50], [1, 25]],
+  "ratio_floor": 0,
+  "valuation_bands": [[25, 100], [15, 75], [5, 50], [0, 25]],
+  "valuation_floor": 0,
+  "thresholds": {"etudier": 75, "surveiller": 60},
+  "hard_gates": {
+    "min_liquidity_multiple": 10,
+    "max_zero_trade_sessions_20": 4,
+    "max_spread_pct": 2.0,
+    "min_peers": 5,
+    "short_horizon_days": 56,
+    "long_horizon_min_days": 365
+  },
+  "sizing_policy": "Ordre modélisé = nombre entier d'actions = min(floor(perte max par position / perte nette par action au stop), floor(liquidités de l'horizon / coût net par action)), calculé au prix d'entrée maximal. La liquidité n'entre jamais dans ce calcul : elle est seulement comparée ensuite (barème et seuil). Limites portefeuille et secteur : contrôles bloquants, jamais de réduction de l'ordre.",
+  "slippage_pct": 0.3,
+  "freshness": {
+    "official_close_publication_local": "16:30",
+    "intraday_max_minutes": 20,
+    "annual_accounts_max_months": 16,
+    "interim_accounts_max_months": 9,
+    "short_catalyst_window_days": 30,
+    "long_news_window_days": 365,
+    "factual_alert_max_event_age_days": 7
+  },
+  "session": {"tz": "Africa/Casablanca", "open": "09:30", "close": "15:30"},
+  "holidays_fixed_mm_dd": ["01-01", "01-11", "01-14", "05-01", "07-30", "08-14", "08-20", "08-21", "11-06", "11-18"],
+  "holidays_extra_dates": [],
+  "holidays_note": "Les fêtes religieuses (calendrier lunaire) doivent être ajoutées chaque année dans holidays_extra_dates à partir du calendrier officiel de la Bourse de Casablanca.",
+  "short_model": {
+    "min_sessions": 60,
+    "stop": "plus bas des 20 dernières clôtures ajustées × 0,98",
+    "base": "plus haut des 60 dernières clôtures ajustées",
+    "bull": "base + 50 % × (base − stop)",
+    "max_entry": "stop + (base − stop) / 3"
+  },
+  "long_model": {
+    "banque": "Valeur juste = multiple P/B des pairs (P25 / médiane / P75) × actif net par action ; ROE et coussin de capital comme contrôles",
+    "non_financier": "Valeur juste = P/E des pairs (P25 / médiane / P75) × BPA si BPA > 0, sinon EV/EBITDA des pairs",
+    "max_entry": "valeur juste de base / 1,15 (marge de sécurité 15 %)",
+    "dividend": "Seul le dernier dividende approuvé et confirmé est ajouté au scénario de base ; aucune pénalité si pas de dividende"
+  },
+  "peer_groups_version": "pairs-1.0.0",
+  "return_basis": "Momentum relatif : rendement prix ajusté des divisions (actions) contre MASI (indice prix). Rendement total : ajustement multiplicatif des dividendes en numéraire."
+}

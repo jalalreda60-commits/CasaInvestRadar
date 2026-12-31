@@ -1,0 +1,1 @@
+# Minification désactivée (isMinifyEnabled = false).
