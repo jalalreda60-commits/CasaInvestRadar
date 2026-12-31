@@ -1,0 +1,34 @@
+# Secrets et configuration locale
+.env
+*.env
+!backend/.env.example
+*.jks
+*.keystore
+*.p12
+keystore.properties
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+local.properties
+
+# Sorties de build
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/captures/
+*.apk
+*.aab
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+backend/pytest-report.xml
+
+# Divers
+.DS_Store
+*.log
