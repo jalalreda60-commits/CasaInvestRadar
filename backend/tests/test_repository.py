@@ -14,9 +14,11 @@ def test_exactly_one_workflow_and_required_tree():
     assert text.startswith("name: Android APK") and "workflow_dispatch" in text and "name: CasaInvestRadar-APK" in text
     for rel in ["android/gradlew", "android/gradlew.bat", "android/gradle/wrapper/gradle-wrapper.jar",
                 "android/gradle/wrapper/gradle-wrapper.properties", "android/app/src/main/AndroidManifest.xml",
-                "android/app/build.gradle.kts", "backend/migrations/001_init.sql", "backend/.env.example",
+                "android/app/build.gradle.kts", "backend/migrations/001_init.sql",
                 "backend/app/worker/run.py", "README.md", ".gitignore"]:
         assert (ROOT / rel).exists(), rel
+    # Modèle de configuration : `.env.example` ou sa copie sans point `env.example` (certains envois web ignorent les fichiers cachés)
+    assert (ROOT / "backend/.env.example").exists() or (ROOT / "backend/env.example").exists(), "backend/.env.example (ou env.example)"
     assert "gradle-8.11.1-bin.zip" in (ROOT / "android/gradle/wrapper/gradle-wrapper.properties").read_text()
 
 
@@ -24,7 +26,10 @@ def test_no_secrets_committed():
     for p in ROOT.rglob("*"):
         if p.is_file() and (p.name in (".env", "google-services.json") or p.suffix in (".jks", ".keystore")):
             pytest.fail(f"Fichier sensible présent : {p}")
-    assert "TOKEN_ENCRYPTION_KEY=\n" in (ROOT / "backend/.env.example").read_text()
+    tpl = [p for p in (ROOT / "backend/.env.example", ROOT / "backend/env.example") if p.exists()]
+    assert tpl, "modèle de configuration absent"
+    for p in tpl:
+        assert "TOKEN_ENCRYPTION_KEY=\n" in p.read_text()
 
 
 @pytest.mark.parametrize("url,ok", [
